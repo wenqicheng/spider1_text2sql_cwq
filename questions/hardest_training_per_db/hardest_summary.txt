@@ -1,0 +1,307 @@
+total_selected=100
+hard_selected=50
+extra_selected=50
+unique_db_hard=50
+unique_db_extra=50
+unique_db_all=82
+shortlist:
+- products_gen_characteristics	index=5589	hardness=hard
+  Q: What are the names of products that are not 'white' in color and are not measured by the unit 'Handful'?
+  SQL: SELECT t1.product_name FROM products AS t1 JOIN ref_product_categories AS t2 ON t1.product_category_code  =  t2.product_category_code JOIN ref_colors AS t3 ON t1.color_code  =  t3.color_code WHERE t3.color_description  =  "white" AND t2.unit_of_measure != "Handful"
+- local_govt_and_lot	index=4851	hardness=hard
+  Q: What are the distinct id and type of the thing that has the status 'Close' or has a status record before the date '2017-06-19 02:59:21'
+  SQL: SELECT DISTINCT T2.thing_id ,  T2.Type_of_Thing_Code FROM Timed_Status_of_Things AS T1 JOIN Things AS T2 ON T1.thing_id  =  T2.thing_id WHERE T1.Status_of_Thing_Code  =  'Close' OR T1.Date_and_Date  <  '2017-06-19 02:59:21'
+- game_1	index=6024	hardness=hard
+  Q: What are the student ids for those on scholarship in major number 600?
+  SQL: SELECT StuID FROM Student WHERE major  =  600 INTERSECT SELECT StuID FROM Sportsinfo WHERE onscholarship  =  'Y'
+- tracking_share_transactions	index=5876	hardness=hard
+  Q: Show the transaction type code that occurs the most frequently.
+  SQL: SELECT transaction_type_code FROM TRANSACTIONS GROUP BY transaction_type_code ORDER BY COUNT(*) DESC LIMIT 1
+- school_finance	index=1898	hardness=hard
+  Q: Show the names of all the donors except those whose donation amount less than 9.
+  SQL: SELECT donator_name FROM endowment EXCEPT SELECT donator_name FROM endowment WHERE amount  <  9
+- storm_record	index=2711	hardness=hard
+  Q: What are the names of regions that were not affected?
+  SQL: SELECT region_name FROM region WHERE region_id NOT IN (SELECT region_id FROM affected_region)
+- local_govt_in_alabama	index=2145	hardness=hard
+  Q: How many events had participants whose details had the substring 'Dr.'
+  SQL: SELECT count(*) FROM participants AS T1 JOIN Participants_in_Events AS T2 ON T1.Participant_ID  =  T2.Participant_ID WHERE T1.participant_details LIKE '%Dr.%'
+- icfp_1	index=2886	hardness=hard
+  Q: How many papers are published by the institution "Tokohu University"?
+  SQL: SELECT count(DISTINCT t1.title) FROM papers AS t1 JOIN authorship AS t2 ON t1.paperid  =  t2.paperid JOIN inst AS t3 ON t2.instid  =  t3.instid WHERE t3.name  =  "Tokohu University"
+- cre_Drama_Workshop_Groups	index=5168	hardness=hard
+  Q: What is the product ID of the most frequently ordered item on invoices?
+  SQL: SELECT Product_ID FROM INVOICES GROUP BY Product_ID ORDER BY COUNT(*) DESC LIMIT 1
+- university_basketball	index=983	hardness=hard
+  Q: Find the founded year of the newest non public school.
+  SQL: SELECT founded FROM university WHERE affiliation != 'Public' ORDER BY founded DESC LIMIT 1
+- decoration_competition	index=4489	hardness=hard
+  Q: Show the most common country across members.
+  SQL: SELECT Country FROM member GROUP BY Country ORDER BY COUNT(*) DESC LIMIT 1
+- book_2	index=229	hardness=hard
+  Q: List the titles of books that are not published.
+  SQL: SELECT Title FROM book WHERE Book_ID NOT IN (SELECT Book_ID FROM publication)
+- match_season	index=1096	hardness=hard
+  Q: Show the most common position of players in match seasons.
+  SQL: SELECT POSITION FROM match_season GROUP BY POSITION ORDER BY count(*) DESC LIMIT 1
+- network_2	index=4409	hardness=hard
+  Q: What is the name of the person who is the oldest?
+  SQL: SELECT name FROM Person WHERE age  =  (SELECT max(age) FROM person)
+- entrepreneur	index=2284	hardness=hard
+  Q: Return the dates of birth for entrepreneurs who have either the investor Simon Woodroffe or Peter Jones.
+  SQL: SELECT T2.Date_of_Birth FROM entrepreneur AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID WHERE T1.Investor  =  "Simon Woodroffe" OR T1.Investor  =  "Peter Jones"
+- behavior_monitoring	index=3124	hardness=hard
+  Q: Find the last names of teachers who are not involved in any detention.
+  SQL: SELECT last_name FROM Teachers EXCEPT SELECT T1.last_name FROM Teachers AS T1 JOIN Detention AS T2 ON T1.teacher_id  =  T2.teacher_id
+- cre_Theme_park	index=5927	hardness=hard
+  Q: What are the details of the markets that can be accessed by walk or bus?
+  SQL: SELECT T1.Market_Details FROM Street_Markets AS T1 JOIN TOURIST_ATTRACTIONS AS T2 ON T1.Market_ID  =  T2.Tourist_Attraction_ID WHERE T2.How_to_Get_There  =  "walk" OR  T2.How_to_Get_There  =  "bus"
+- gas_company	index=2009	hardness=hard
+  Q: List the main industry with highest total market value and its number of companies.
+  SQL: SELECT main_industry ,  count(*) FROM company GROUP BY main_industry ORDER BY sum(market_value) DESC LIMIT 1
+- movie_1	index=2483	hardness=hard
+  Q: What are the names of all the reviewers and movie names?
+  SQL: SELECT name FROM Reviewer UNION SELECT title FROM Movie
+- customers_and_products_contacts	index=5663	hardness=hard
+  Q: How many products have a price higher than the average?
+  SQL: SELECT count(*) FROM products WHERE product_price  >  (SELECT avg(product_price) FROM products)
+- company_employee	index=4110	hardness=hard
+  Q: List the names of people that are not employed by any company
+  SQL: SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM employment)
+- gymnast	index=1768	hardness=hard
+  Q: List the distinct hometowns that are not associated with any gymnast.
+  SQL: SELECT DISTINCT Hometown FROM people EXCEPT SELECT DISTINCT T2.Hometown FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID
+- dorm_1	index=5742	hardness=hard
+  Q: Find the first name of students who are living in the Smith Hall.
+  SQL: SELECT T1.fname FROM student AS T1 JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid JOIN dorm AS T3 ON T3.dormid  =  T2.dormid WHERE T3.dorm_name  =  'Smith Hall'
+- manufactory_1	index=5319	hardness=hard
+  Q: What are the names of companies that do not make DVD drives?
+  SQL: SELECT name FROM manufacturers EXCEPT SELECT T2.name FROM products AS T1 JOIN manufacturers AS T2 ON T1.Manufacturer  =  T2.code WHERE T1.name  =  'DVD drive'
+- store_product	index=4917	hardness=hard
+  Q: What are the names of all the stores located in Khanewal District?
+  SQL: SELECT t1.store_name FROM store AS t1 JOIN store_district AS t2 ON t1.store_id  =  t2.store_id JOIN district AS t3 ON t2.district_id  =  t3.district_id WHERE t3.district_name  =  "Khanewal District"
+- protein_institute	index=1923	hardness=hard
+  Q: Show the names and heights of buildings with at least two institutions founded after 1880.
+  SQL: SELECT T1.name ,  T1.height_feet FROM building AS T1 JOIN institution AS T2 ON T1.building_id  =  T2.building_id WHERE T2.founded  >  1880 GROUP BY T1.building_id HAVING count(*)  >=  2
+- insurance_and_eClaims	index=1533	hardness=hard
+  Q: Find the names of customers who either have an deputy policy or uniformed policy.
+  SQL: SELECT DISTINCT t2.customer_details FROM policies AS t1 JOIN customers AS t2 ON t1.customer_id  =  t2.customer_id WHERE t1.policy_type_code  =  "Deputy" OR t1.policy_type_code  =  "Uniform"
+- train_station	index=6608	hardness=hard
+  Q: Show the location with most number of train stations.
+  SQL: SELECT LOCATION FROM station GROUP BY LOCATION ORDER BY count(*) DESC LIMIT 1
+- tracking_orders	index=6923	hardness=hard
+  Q: Find the id of the order which is shipped most recently.
+  SQL: SELECT order_id FROM shipments WHERE shipment_date  =  (SELECT max(shipment_date) FROM shipments)
+- phone_market	index=1988	hardness=hard
+  Q: Show the names of phones and the districts of markets they are on, in ascending order of the ranking of the market.
+  SQL: SELECT T3.Name ,  T2.District FROM phone_market AS T1 JOIN market AS T2 ON T1.Market_ID  =  T2.Market_ID JOIN phone AS T3 ON T1.Phone_ID  =  T3.Phone_ID ORDER BY T2.Ranking
+- school_bus	index=6353	hardness=hard
+  Q: Show the home city with the most number of drivers.
+  SQL: SELECT home_city FROM driver GROUP BY home_city ORDER BY count(*) DESC LIMIT 1
+- news_report	index=2809	hardness=hard
+  Q: Show the most common nationality for journalists.
+  SQL: SELECT Nationality FROM journalist GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1
+- assets_maintenance	index=3152	hardness=hard
+  Q: Which company started the earliest the maintenance contract? Show the company name.
+  SQL: SELECT T1.company_name FROM Third_Party_Companies AS T1 JOIN Maintenance_Contracts AS T2 ON T1.company_id  =  T2.maintenance_contract_company_id ORDER BY T2.contract_start_date ASC LIMIT 1
+- restaurant_1	index=2831	hardness=hard
+  Q: Which Advisor has most of students? List advisor and the number of students.
+  SQL: SELECT Advisor ,  count(*) FROM Student GROUP BY Advisor ORDER BY count(Advisor) DESC LIMIT 1;
+- voter_2	index=5498	hardness=hard
+  Q: Find the distinct last names of all the students who have president votes and whose advisor is 8741.
+  SQL: SELECT DISTINCT T1.LName FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  PRESIDENT_Vote INTERSECT SELECT DISTINCT LName FROM STUDENT WHERE Advisor  =  "8741"
+- machine_repair	index=2259	hardness=hard
+  Q: List the names of technicians who have not been assigned to repair machines.
+  SQL: SELECT Name FROM technician WHERE technician_id NOT IN (SELECT technician_id FROM repair_assignment)
+- program_share	index=3752	hardness=hard
+  Q: Find the names of programs that are never broadcasted in the morning.
+  SQL: SELECT name FROM program EXCEPT SELECT t1.name FROM program AS t1 JOIN broadcast AS t2 ON t1.program_id  =  t2.program_id WHERE t2.Time_of_day  =  "Morning"
+- product_catalog	index=319	hardness=hard
+  Q: What is the level name of the cheapest catalog (in USD)?
+  SQL: SELECT t2.catalog_level_name FROM catalog_contents AS t1 JOIN catalog_structure AS t2 ON t1.catalog_level_number  =  t2.catalog_level_number ORDER BY t1.price_in_dollars LIMIT 1
+- driving_school	index=6710	hardness=hard
+  Q: Which last names are both used by customers and by staff?
+  SQL: SELECT last_name FROM Customers INTERSECT SELECT last_name FROM Staff
+- csu_1	index=2346	hardness=hard
+  Q: Which year has the most degrees conferred?
+  SQL: SELECT YEAR FROM degrees GROUP BY YEAR ORDER BY sum(degrees) DESC LIMIT 1
+- e_government	index=6331	hardness=hard
+  Q: What are the names of all cities and states?
+  SQL: SELECT town_city FROM addresses UNION SELECT state_province_county FROM addresses
+- roller_coaster	index=6211	hardness=hard
+  Q: Please show the most common status of roller coasters.
+  SQL: SELECT Status FROM roller_coaster GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1
+- allergy_1	index=486	hardness=hard
+  Q: Provide the last name of the youngest student.
+  SQL: SELECT LName FROM Student WHERE age  =  (SELECT min(age) FROM Student)
+- customers_and_invoices	index=1622	hardness=hard
+  Q: What are teh names of the different products, as well as the number of customers who have ordered each product.
+  SQL: SELECT T2.product_name ,  count(*) FROM Order_items AS T1 JOIN Products AS T2 ON T1.product_id  =  T2.product_id JOIN Orders AS T3 ON T3.order_id  =  T1.order_id GROUP BY T2.product_name
+- wine_1	index=6594	hardness=hard
+  Q: What are the appelations for wines produced after 2008 but not in the Central Coast area?
+  SQL: SELECT Appelation FROM WINE WHERE YEAR  >  2008 EXCEPT SELECT Appelation FROM APPELLATIONS WHERE Area  =  "Central Coast"
+- workshop_paper	index=5835	hardness=hard
+  Q: Which submission received the highest score in acceptance result. Show me the result.
+  SQL: SELECT T1.Result FROM acceptance AS T1 JOIN submission AS T2 ON T1.Submission_ID  =  T2.Submission_ID ORDER BY T2.Scores DESC LIMIT 1
+- theme_gallery	index=1685	hardness=hard
+  Q: How many exhibitions have a attendance more than 100 or have a ticket price below 10?
+  SQL: SELECT count(*) FROM exhibition_record AS T1 JOIN exhibition AS T2 ON T1.exhibition_id  =  T2.exhibition_id WHERE T1.attendance  >  100 OR T2.ticket_price  <  10
+- sakila_1	index=2929	hardness=hard
+  Q: Return the most common full name among all actors.
+  SQL: SELECT first_name ,  last_name FROM actor GROUP BY first_name ,  last_name ORDER BY count(*) DESC LIMIT 1
+- insurance_policies	index=3892	hardness=hard
+  Q: List the details of the customers who do not have any policies.
+  SQL: SELECT customer_details FROM Customers EXCEPT SELECT T1.customer_details FROM Customers AS T1 JOIN Customer_Policies AS T2 ON T1.customer_id  =  T2.customer_id
+- mountain_photos	index=3727	hardness=hard
+  Q: What is the name of each camera lens and the number of photos taken by it? Order the result by the count of photos.
+  SQL: SELECT T1.name ,  count(*) FROM camera_lens AS T1 JOIN photos AS T2 ON T1.id  =  T2.camera_lens_id GROUP BY T1.id ORDER BY count(*)
+- journal_committee	index=665	hardness=extra
+  Q: List the date, theme and sales of the journal which did not have any of the listed editors serving on committee.
+  SQL: SELECT date ,  theme ,  sales FROM journal EXCEPT SELECT T1.date ,  T1.theme ,  T1.sales FROM journal AS T1 JOIN journal_committee AS T2 ON T1.journal_ID  =  T2.journal_ID
+- phone_1	index=1027	hardness=extra
+  Q: What is maximum and minimum RAM size of phone produced by company named "Nokia Corporation"?
+  SQL: SELECT max(T1.RAM_MiB) ,  min(T1.RAM_MiB) FROM chip_model AS T1 JOIN phone AS T2 ON T1.Model_name  =  T2.chip_model WHERE T2.Company_name = "Nokia Corporation";
+- coffee_shop	index=802	hardness=extra
+  Q: Find the address and staff number of the shops that do not have any happy hour.
+  SQL: SELECT address ,  num_of_staff FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM happy_hour)
+- insurance_fnol	index=923	hardness=extra
+  Q: Find the names of customers who have used both the service "Close a policy" and the service "New policy application".
+  SQL: SELECT t1.customer_name FROM customers AS t1 JOIN first_notification_of_loss AS t2 ON t1.customer_id  =  t2.customer_id JOIN services AS t3 ON t2.service_id  =  t3.service_id WHERE t3.service_name  =  "Close a policy" INTERSECT SELECT t1.customer_name FROM customers AS t1 JOIN first_notification_of_loss AS t2 ON t1.customer_id  =  t2.customer_id JOIN services AS t3 ON t2.service_id  =  t3.service_id WHERE t3.service_name  =  "New policy application"
+- small_bank_1	index=1794	hardness=extra
+  Q: Find the checking balance of the accounts whose savings balance is higher than the average savings balance.
+  SQL: SELECT T2.balance FROM accounts AS T1 JOIN checking AS T2 ON T1.custid  =  T2.custid WHERE T1.name IN (SELECT T1.name FROM accounts AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid WHERE T2.balance  >  (SELECT avg(balance) FROM savings))
+- farm	index=38	hardness=extra
+  Q: Show the status of the city that has hosted the greatest number of competitions.
+  SQL: SELECT T1.Status FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID  =  T2.Host_city_ID GROUP BY T2.Host_city_ID ORDER BY COUNT(*) DESC LIMIT 1
+- music_4	index=6200	hardness=extra
+  Q: How many music festivals have had each kind of result, ordered descending by count?
+  SQL: SELECT RESULT ,  COUNT(*) FROM music_festival GROUP BY RESULT ORDER BY COUNT(*) DESC
+- store_1	index=639	hardness=extra
+  Q: List all tracks bought by customer Daan Peeters.
+  SQL: SELECT T1.name FROM tracks AS T1 JOIN invoice_lines AS T2 ON T1.id = T2.track_id JOIN invoices AS T3 ON T3.id = T2.invoice_id JOIN customers AS T4 ON T4.id = T3.customer_id WHERE T4.first_name = "Daan" AND T4.last_name = "Peeters";
+- movie_1	index=2467	hardness=extra
+  Q: What is highest rating for the most recent movie and when was it released?
+  SQL: SELECT max(T1.stars) ,  T2.year FROM Rating AS T1 JOIN Movie AS T2 ON T1.mID  =  T2.mID WHERE T2.year  =  (SELECT max(YEAR) FROM Movie)
+- department_store	index=4724	hardness=extra
+  Q: Return the name, phone number and email address for the customer with the most orders.
+  SQL: SELECT T1.customer_name ,  T1.customer_phone ,  T1.customer_email FROM customers AS T1 JOIN customer_orders AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T2.customer_id ORDER BY count(*) DESC LIMIT 1
+- wine_1	index=6598	hardness=extra
+  Q: What is the county that produces the most wines scoring higher than 90?
+  SQL: SELECT T1.County FROM APPELLATIONS AS T1 JOIN WINE AS T2 ON T1.Appelation  =  T2.Appelation WHERE T2.Score  >  90 GROUP BY T1.County ORDER BY count(*) DESC LIMIT 1
+- products_gen_characteristics	index=5593	hardness=extra
+  Q: Give the color description that is least common across products.
+  SQL: SELECT t2.color_description FROM products AS t1 JOIN ref_colors AS t2 ON t1.color_code  =  t2.color_code GROUP BY t2.color_description ORDER BY count(*) ASC LIMIT 1
+- news_report	index=2818	hardness=extra
+  Q: Find the average age and experience working length of journalists working on different role type.
+  SQL: SELECT avg(t1.age) ,  avg(Years_working) ,  t2.work_type FROM journalist AS t1 JOIN news_report AS t2 ON t1.journalist_id  =  t2.journalist_id GROUP BY t2.work_type
+- products_for_hire	index=1975	hardness=extra
+  Q: What are the coupon amount of the coupons owned by both good and bad customers?
+  SQL: SELECT T1.coupon_amount FROM Discount_Coupons AS T1 JOIN customers AS T2 ON T1.coupon_id  =  T2.coupon_id WHERE T2.good_or_bad_customer  =  'good' INTERSECT SELECT T1.coupon_amount FROM Discount_Coupons AS T1 JOIN customers AS T2 ON T1.coupon_id  =  T2.coupon_id WHERE T2.good_or_bad_customer  =  'bad'
+- gymnast	index=1763	hardness=extra
+  Q: Return the hometown that is most common among gymnasts.
+  SQL: SELECT T2.Hometown FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID GROUP BY T2.Hometown ORDER BY COUNT(*) DESC LIMIT 1
+- railway	index=5643	hardness=extra
+  Q: Show the id and builder of the railway that are associated with the most trains.
+  SQL: SELECT T2.Railway_ID ,  T1.Builder FROM railway AS T1 JOIN train AS T2 ON T1.Railway_ID  =  T2.Railway_ID GROUP BY T2.Railway_ID ORDER BY COUNT(*) DESC LIMIT 1
+- epinions_1	index=1707	hardness=extra
+  Q: Find the name and id of the item with the highest average rating.
+  SQL: SELECT T1.title ,  T1.i_id FROM item AS T1 JOIN review AS T2 ON T1.i_id  =  T2.i_id GROUP BY T2.i_id ORDER BY avg(T2.rating) DESC LIMIT 1
+- architecture	index=6960	hardness=extra
+  Q: How many architects haven't built a mill before year 1850?
+  SQL: SELECT count(*) FROM architect WHERE id NOT IN ( SELECT architect_id FROM mill WHERE built_year  <  1850 );
+- candidate_poll	index=2419	hardness=extra
+  Q: What is the sex of the candidate who had the highest unsure rate?
+  SQL: SELECT t1.sex FROM people AS t1 JOIN candidate AS t2 ON t1.people_id  =  t2.people_id GROUP BY t1.sex ORDER BY avg(t2.unsure_rate) DESC LIMIT 1
+- e_learning	index=3801	hardness=extra
+  Q: For each distinct test result, find the number of students who got the result.
+  SQL: SELECT test_result ,  COUNT(*) FROM Student_Tests_Taken GROUP BY test_result ORDER BY COUNT(*) DESC
+- product_catalog	index=316	hardness=extra
+  Q: Find the entry names of the catalog with the attribute that have the most entries.
+  SQL: SELECT t1.catalog_entry_name FROM Catalog_Contents AS t1 JOIN Catalog_Contents_Additional_Attributes AS t2 ON t1.catalog_entry_id  =  t2.catalog_entry_id WHERE t2.attribute_value  =  (SELECT attribute_value FROM Catalog_Contents_Additional_Attributes GROUP BY attribute_value ORDER BY count(*) DESC LIMIT 1)
+- school_player	index=4883	hardness=extra
+  Q: What is the denomination of the school the most players belong to?
+  SQL: SELECT T2.Denomination FROM player AS T1 JOIN school AS T2 ON T1.School_ID  =  T2.School_ID GROUP BY T1.School_ID ORDER BY COUNT(*) DESC LIMIT 1
+- college_2	index=1400	hardness=extra
+  Q: Find the minimum salary for the departments whose average salary is above the average payment of all instructors.
+  SQL: SELECT min(salary) ,  dept_name FROM instructor GROUP BY dept_name HAVING avg(salary)  >  (SELECT avg(salary) FROM instructor)
+- driving_school	index=6644	hardness=extra
+  Q: Which country and state does staff with first name as Janessa and last name as Sawayn lived?
+  SQL: SELECT T1.country ,  T1.state_province_county FROM Addresses AS T1 JOIN Staff AS T2 ON T1.address_id = T2.staff_address_id WHERE T2.first_name = "Janessa" AND T2.last_name = "Sawayn";
+- tracking_orders	index=6900	hardness=extra
+  Q: Find the id of the customer who made the most orders.
+  SQL: SELECT T1.customer_id FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1
+- mountain_photos	index=3725	hardness=extra
+  Q: Show the name and prominence of the mountains whose picture is not taken by a lens of brand 'Sigma'.
+  SQL: SELECT name ,  prominence FROM mountain EXCEPT SELECT T1.name ,  T1.prominence FROM mountain AS T1 JOIN photos AS T2 ON T1.id  =  T2.mountain_id JOIN camera_lens AS T3 ON T2.camera_lens_id  =  T3.id WHERE T3.brand  =  'Sigma'
+- cre_Drama_Workshop_Groups	index=5170	hardness=extra
+  Q: What is the description of the service type which offers both the photo product and the film product?
+  SQL: SELECT T1.Service_Type_Description FROM Ref_Service_Types AS T1 JOIN Services AS T2 ON T1.Service_Type_Code  =  T2.Service_Type_Code WHERE T2.Product_Name  =  'photo' INTERSECT SELECT T1.Service_Type_Description FROM Ref_Service_Types AS T1 JOIN Services AS T2 ON T1.Service_Type_Code  =  T2.Service_Type_Code WHERE T2.Product_Name  =  'film'
+- hr_1	index=3510	hardness=extra
+  Q: What are the employee ids, full names, and job ids for employees who make more than the highest earning employee with title PU_MAN?
+  SQL: SELECT employee_id ,  first_name ,  last_name ,  job_id FROM employees WHERE salary  >  ( SELECT max(salary) FROM employees WHERE job_id  =  'PU_MAN' )
+- sports_competition	index=3383	hardness=extra
+  Q: which country did participated in the most number of Tournament competitions?
+  SQL: SELECT country FROM competition WHERE competition_type  =  'Tournament' GROUP BY country ORDER BY count(*) DESC LIMIT 1
+- riding_club	index=1735	hardness=extra
+  Q: How many gold medals has the club with the most coaches won?
+  SQL: SELECT T1.club_id ,  T1.gold FROM match_result AS T1 JOIN coach AS T2 ON T1.club_id  =  T2.club_id GROUP BY T1.club_id ORDER BY count(*) DESC LIMIT 1
+- behavior_monitoring	index=3108	hardness=extra
+  Q: What are the id and first name of the student whose addresses have the highest average monthly rental?
+  SQL: SELECT T1.student_id ,  T2.first_name FROM Student_Addresses AS T1 JOIN Students AS T2 ON T1.student_id  =  T2.student_id GROUP BY T1.student_id ORDER BY AVG(monthly_rental) DESC LIMIT 1
+- dorm_1	index=5702	hardness=extra
+  Q: Find the name of dorms which have both TV Lounge and Study Room as amenities.
+  SQL: SELECT T1.dorm_name FROM dorm AS T1 JOIN has_amenity AS T2 ON T1.dormid  =  T2.dormid JOIN dorm_amenity AS T3 ON T2.amenid  =  T3.amenid WHERE T3.amenity_name  =  'TV Lounge' INTERSECT SELECT T1.dorm_name FROM dorm AS T1 JOIN has_amenity AS T2 ON T1.dormid  =  T2.dormid JOIN dorm_amenity AS T3 ON T2.amenid  =  T3.amenid WHERE T3.amenity_name  =  'Study Room'
+- assets_maintenance	index=3140	hardness=extra
+  Q: Which engineers have never visited to maintain the assets? List the engineer first name and last name.
+  SQL: SELECT first_name ,  last_name FROM Maintenance_Engineers WHERE engineer_id NOT IN (SELECT engineer_id FROM Engineer_Visits)
+- aircraft	index=4833	hardness=extra
+  Q: Show the names of aircrafts that are associated with both an airport named "London Heathrow" and an airport named "London Gatwick"
+  SQL: SELECT T1.Aircraft FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID  =  T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID  =  T3.Airport_ID WHERE T3.Airport_Name  =  "London Heathrow" INTERSECT SELECT T1.Aircraft FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID  =  T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID  =  T3.Airport_ID WHERE T3.Airport_Name  =  "London Gatwick"
+- gas_company	index=2031	hardness=extra
+  Q: Show the manager name with most number of gas stations opened after 2000.
+  SQL: SELECT manager_name FROM gas_station WHERE open_year  >  2000 GROUP BY manager_name ORDER BY count(*) DESC LIMIT 1
+- tracking_software_problems	index=5362	hardness=extra
+  Q: List the problem id and log id which are assigned to the staff named Rylan Homenick.
+  SQL: SELECT DISTINCT T2.problem_id ,  T2.problem_log_id FROM staff AS T1 JOIN problem_log AS T2 ON T1.staff_id = T2.assigned_to_staff_id WHERE T1.staff_first_name = "Rylan" AND T1.staff_last_name = "Homenick"
+- music_1	index=3584	hardness=extra
+  Q: What are the names of all songs that are approximately 4 minutes long or are in English?
+  SQL: SELECT T2.song_name FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id WHERE T1.duration LIKE "4:%" UNION SELECT song_name FROM song WHERE languages  =  "english"
+- insurance_policies	index=3868	hardness=extra
+  Q: How many settlements were made on the claim with the most recent claim settlement date? List the number and the claim id.
+  SQL: SELECT count(*) ,  T1.claim_id FROM Claims AS T1 JOIN Settlements AS T2 ON T1.claim_id  =  T2.claim_id GROUP BY T1.claim_id ORDER BY T1.Date_Claim_Settled DESC LIMIT 1
+- college_3	index=4672	hardness=extra
+  Q: What is the name of the department with the most students minoring in it?
+  SQL: SELECT T1.DName FROM DEPARTMENT AS T1 JOIN MINOR_IN AS T2 ON T1.DNO  =  T2.DNO GROUP BY T2.DNO ORDER BY count(*) DESC LIMIT 1
+- film_rank	index=4158	hardness=extra
+  Q: What are the titles and directors of the films were never presented in China?
+  SQL: SELECT title ,  director FROM film WHERE film_id NOT IN (SELECT film_id FROM film_market_estimation AS T1 JOIN market AS T2 ON T1.market_id  =  T2.Market_ID WHERE country  =  'China')
+- hospital_1	index=3986	hardness=extra
+  Q: Find the name of physicians who are affiliated with both Surgery and Psychiatry departments.
+  SQL: SELECT T1.name FROM physician AS T1 JOIN affiliated_with AS T2 ON T1.EmployeeID  =  T2.physician JOIN department AS T3 ON T2.department  =  T3.DepartmentID WHERE T3.name  =  'Surgery' INTERSECT SELECT T1.name FROM physician AS T1 JOIN affiliated_with AS T2 ON T1.EmployeeID  =  T2.physician JOIN department AS T3 ON T2.department  =  T3.DepartmentID WHERE T3.name  =  'Psychiatry'
+- medicine_enzyme_interaction	index=953	hardness=extra
+  Q: What is the id and name of the enzyme with most number of medicines that can interact as 'activator'?
+  SQL: SELECT T1.id ,  T1.name FROM enzyme AS T1 JOIN medicine_enzyme_interaction AS T2 ON T1.id  =  T2.enzyme_id WHERE T2.interaction_type  =  'activitor' GROUP BY T1.id ORDER BY count(*) DESC LIMIT 1
+- chinook_1	index=837	hardness=extra
+  Q: What is the least common media type in all tracks?
+  SQL: SELECT T1.Name FROM MEDIATYPE AS T1 JOIN TRACK AS T2 ON T1.MediaTypeId  =  T2.MediaTypeId GROUP BY T2.MediaTypeId ORDER BY COUNT(*) ASC LIMIT 1
+- race_track	index=757	hardness=extra
+  Q: Show the name, location, open year for all tracks with a seating higher than the average.
+  SQL: SELECT name ,  LOCATION ,  year_opened FROM track WHERE seating  >  (SELECT avg(seating) FROM track)
+- baseball_1	index=3635	hardness=extra
+  Q: What are the first name, last name and id of the player with the most all star game experiences? Also list the count.
+  SQL: SELECT T1.name_first , T1.name_last ,  T1.player_id ,   count(*) FROM player AS T1 JOIN all_star AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.player_id ORDER BY count(*) DESC LIMIT 1;
+- roller_coaster	index=6218	hardness=extra
+  Q: How many countries do not have an roller coaster longer than 3000?
+  SQL: SELECT count(*) FROM country WHERE country_id NOT IN ( SELECT country_id FROM roller_coaster WHERE LENGTH  >  3000 )
+- ship_1	index=6260	hardness=extra
+  Q: what are the names and classes of the ships that do not have any captain yet?
+  SQL: SELECT name ,  CLASS FROM ship WHERE ship_id NOT IN (SELECT ship_id FROM captain)
+- program_share	index=3747	hardness=extra
+  Q: Which channels broadcast both in the morning and at night? Give me the channel names.
+  SQL: SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id  =  t2.channel_id WHERE t2.time_of_day  =  'Morning' INTERSECT SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id  =  t2.channel_id WHERE t2.time_of_day  =  'Night'
+- cinema	index=1935	hardness=extra
+  Q: Show the cinema name and location for cinemas with capacity above average.
+  SQL: SELECT name ,  LOCATION FROM cinema WHERE capacity  >  (SELECT avg(capacity) FROM cinema)
+- csu_1	index=2335	hardness=extra
+  Q: What campuses are located in Northridge, Los Angeles or in San Francisco, San Francisco?
+  SQL: SELECT campus FROM campuses WHERE LOCATION  =  "Northridge" AND county  =  "Los Angeles" UNION SELECT campus FROM campuses WHERE LOCATION  =  "San Francisco" AND county  =  "San Francisco"

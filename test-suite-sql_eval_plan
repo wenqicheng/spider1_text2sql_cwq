@@ -1,0 +1,48 @@
+Awesome — here is your final **Step 1 → Step 5** checklist (using `test-suite-sql-eval/tables.json` exactly as requested).
+
+## Step 1) Confirm required files
+From `/Users/mingzhoufu/Documents/Workspace`, verify these exist:
+- `spider1_text2sql_cwq/output/output_hardest_dev/pred_hardest.txt` ✅
+- `spider1_text2sql_cwq/output/output_hardest_dev/gold_hardest.txt` ✅
+- `test-suite-sql-eval/tables.json` ✅
+- `test-suite-sql-eval/database/` ✅ (and contains your target DB folders)
+
+
+## Step 2) Ensure dependencies are installed (once)
+In your active Python env:
+```bash
+pip install sqlparse nltk tqdm
+```
+
+## Step 3) Run match-only evaluation first
+(Checks exact/set match behavior before test-suite execution)
+```bash
+python test-suite-sql-eval/evaluation.py \
+  --gold spider1_text2sql_cwq/output/output_hardest_dev/gold_hardest.txt \
+  --pred spider1_text2sql_cwq/output/output_hardest_dev/pred_hardest.txt \
+  --db test-suite-sql-eval/database \
+  --table test-suite-sql-eval/tables.json \
+  --etype match
+```
+
+## Step 4) Run full test-suite evaluation
+(Main semantic metric + match together)
+```bash
+python test-suite-sql-eval/evaluation.py \
+  --gold spider1_text2sql_cwq/output/output_hardest_dev/gold_hardest.txt \
+  --pred spider1_text2sql_cwq/output/output_hardest_dev/pred_hardest.txt \
+  --db test-suite-sql-eval/database \
+  --table test-suite-sql-eval/tables.json \
+  --etype all
+```
+
+## Step 5) Read results correctly
+- `execution` = **test-suite semantic accuracy** (most important)
+- `exact match` = structural similarity to gold SQL
+- hardness buckets (`easy/medium/hard/extra`) = where performance drops
+
+Quick interpretation:
+- High exec + lower exact → often semantically right but different SQL form
+- Lower exec than expected → semantic mistakes or unstable logic across test DB variants
+
+If you want, paste your Step 3/Step 4 outputs and I’ll help you interpret them line by line.

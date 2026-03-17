@@ -1,0 +1,224 @@
+
+## Spider project: high-level picture
+
+Think of Spider as a **benchmark project for Text-to-SQL**.
+
+- You give a model a **natural-language question**.
+- The model must generate a **SQL query**.
+- The SQL should work on the correct **database schema** (`db_id`).
+- Then we **evaluate** how good the prediction is.
+
+So the whole project has 3 big parts:
+
+1. **Dataset** (questions, gold SQL, schema metadata, SQLite DBs)
+2. **Models/Baselines** (code that predicts SQL)
+3. **Evaluation** (code that scores predictions)
+
+---
+
+## How to learn this repo step-by-step (recommended order)
+
+### Step 1: Understand data format (start here)
+Read **`README.md`** sections on:
+- `train.json` / `dev.json` fields
+- `tables.json` schema format
+- what `db_id`, `question`, `query`, and parsed `sql` mean
+
+This gives you the “input/output contract” for the whole project.
+
+### Step 2: Understand evaluation logic
+Read:
+- **`evaluation_examples/README.md`**
+- **`evaluation.py`** (later, if you want code detail)
+
+You’ll learn:
+- Exact match (structure-aware)
+- Partial/component match
+- Execution accuracy
+
+
+## Your summary (validated + corrected)
+
+1. **Partial matching (without values)** ✅
+   - Correct: compares SQL by clause (SELECT/WHERE/GROUP BY/ORDER BY/etc.).
+   - “Without values” means value strings are ignored in structure matching (in this classic evaluator setting).
+
+2. **Exact match** ✅
+   - Correct: checks whole SQL structure, but **structure-aware**, not naive string equality.
+   - So harmless ordering differences in some clause items may still be treated as match.
+
+3. **Execution accuracy** ✅
+   - Correct: executes gold and predicted SQL and compares result sets.
+
+
+
+### Step 3: Understand SQL parsing
+Read:
+- **`process_sql.py`**
+- **`preprocess/README.md`**
+
+This shows how SQL text becomes structured objects used during evaluation.
+
+### Step 4: Look at one baseline model
+Pick one baseline folder (easier start: `baselines/sqlnet` or `baselines/typesql`) and see:
+- training script
+- test/inference script
+- data processing utilities
+
+Don’t try all baselines at once.
+
+---
+
+## One end-to-end example (simple)
+
+Question: “List all city names in USA.”
+
+1. From dataset example, you get:
+   - `question`
+   - `db_id = world_1`
+2. Use `db_id` to find schema in `tables.json`:
+   - table `city`
+   - columns like `Name`, `CountryCode`
+3. Model predicts SQL, e.g.:
+   - `SELECT Name FROM city WHERE CountryCode = "USA"`
+4. `evaluation.py` compares prediction vs gold SQL:
+   - Did SELECT clause match?
+   - Did WHERE column/operator match?
+   - Optionally: do both SQLs return same result when executed?
+
+That’s the exact loop used throughout Spider.
+
+---
+
+If you want, next message I can give you a **“Day 1 learning plan (60 minutes)”** with exact files/functions to open in order and what to look for in each file.
+
+
+
+Excellent — here’s a **solid MVP execution plan** we can lock in.
+
+## MVP target (today)
+OpenAI prompt + Spider schema + SQL generation + SQLite execution + Spider-format evaluation on **10 dev examples**.
+
+---
+
+## Step-by-step plan
+
+### Step 1) Define config + paths (single source of truth)
+Create constants in `cwq_learning/spider_mvp.py`:
+- data root: `spider_data/`
+- dev file: `spider_data/dev.json`
+- schema file: `spider_data/tables.json`
+- db root: `spider_data/database/`
+- output dir: `cwq_learning/outputs/`
+- sample size: `10`
+- model name: e.g. `gpt-4o-mini`
+
+**Why:** avoid path bugs and make scaling to full dev easy.
+
+MacBookPro:spider mingzhoufu$ python3 /Users/mingzhoufu/Documents/Workspace/spider/cwq_learning/spider_mvp.py
+Step 1 config/path validation passed.
+PROJECT_ROOT: /Users/mingzhoufu/Documents/Workspace/spider
+DATA_ROOT: /Users/mingzhoufu/Documents/Workspace/spider/spider_data
+DEV_FILE: /Users/mingzhoufu/Documents/Workspace/spider/spider_data/dev.json
+TABLES_FILE: /Users/mingzhoufu/Documents/Workspace/spider/spider_data/tables.json
+DB_ROOT: /Users/mingzhoufu/Documents/Workspace/spider/spider_data/database
+OUTPUT_DIR: /Users/mingzhoufu/Documents/Workspace/spider/cwq_learning/outputs
+MODEL_NAME: gpt-4o-mini
+SAMPLE_SIZE: 1
+TARGET_DB_ID: None
+
+---
+
+### Step 2) Reuse `db_chat.py` core utilities
+Port/adapt:
+- `.env` loading for `OPENAI_API_KEY`
+- OpenAI client init (temperature=0)
+- SQLite execution helper
+
+**Why:** fastest reliable bootstrap with known working pattern.
+
+---
+
+### Step 3) Build Spider schema formatter (per `db_id`)
+From `tables.json`, construct compact schema text:
+- table names
+- columns per table
+- (optional but recommended) primary keys + foreign keys
+
+`format_schema(db_id) -> str`
+
+**Why:** prompt gets only relevant DB schema, improving quality and reducing tokens.
+
+---
+
+### Step 4) Build one-prompt SQL generator
+`generate_sql(question, db_id, schema_text) -> sql_string`
+- strict system instruction: output **SQL only**
+- strip markdown/code fences/tags
+- keep first statement only
+
+**Why:** enforce Spider-compatible prediction lines.
+
+---
+
+### Step 5) Implement 1-example smoke test mode
+Run on exactly 1 dev example first:
+- generate SQL
+- execute on SQLite
+- print question / gold / pred / exec status
+
+**Why:** fastest validation before batch API usage.
+
+/Users/mingzhoufu/Documents/Workspace/spider/.venv/bin/python -c "import cwq_learning.spider_mvp as m; m.TARGET_DB_ID='concert_singer'; m.TARGET_QUESTION='Show name, country, age for all singers ordered by age from the oldest to the youngest.'; m.EXAMPLE_INDEX=0; m.main()"
+---
+
+### Step 6) Implement 10-example batch runner
+Loop through first 10 dev examples:
+- generate SQL
+- execution check on matching DB
+- collect logs/errors per row
+
+Write outputs:
+- `pred_10.txt` (1 SQL per line)
+- `gold_10.txt` (`gold_sql<TAB>db_id`)
+- `report_10.jsonl` (debug metadata)
+
+---
+
+### Step 7) Run Spider evaluator (`evaluation.py`)
+Use generated files with `--etype all`:
+- exact match
+- partial/component
+- execution accuracy
+
+Capture summary into:
+- `eval_10.txt`
+
+---
+
+### Step 8) Review failures + next improvements
+Quick error buckets:
+- wrong joins
+- wrong aggregation
+- wrong condition operator/value
+- syntax failures
+
+Then choose 1–2 improvements (e.g., PK/FK in schema prompt, simple retry on SQL error).
+
+`python evaluation.py --gold cwq_learning/output/gold_hardest.txt --pred cwq_learning/output/pred_hardest.txt --db spider_data/database --table spider_data/tables.json --etype all > cwq_learning/output/eval.txt 2>&1`
+
+---
+
+## Definition of Done (MVP complete)
+- End-to-end script runs without manual edits
+- Produces 4 artifacts (`pred`, `gold`, `report`, `eval`)
+- Evaluated on 10 dev examples successfully
+
+---
+
+## Questions to lock before implementation
+1. For the 10 examples, should we use **first 10 in `dev.json`** (deterministic) or random sample with seed?
+2. OpenAI model choice: keep `gpt-4o-mini` for speed/cost, or use a stronger model?
+3. Do you want schema prompt to include **foreign keys** in v1 (recommended), or keep minimal columns-only first?
+
+Once you answer these, please **toggle to Act mode** and I’ll implement immediately.

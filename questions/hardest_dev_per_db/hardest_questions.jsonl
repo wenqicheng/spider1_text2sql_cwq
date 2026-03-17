@@ -1,0 +1,20 @@
+{"db_id": "battle_death", "hardness": "", "source_index": 491, "question": "How many ships ended up being 'Captured'?", "query": "SELECT count(*) FROM ship WHERE disposition_of_ship  =  'Captured'"}
+{"db_id": "car_1", "hardness": "", "source_index": 87, "question": "How many continents are there?", "query": "SELECT count(*) FROM CONTINENTS;"}
+{"db_id": "concert_singer", "hardness": "", "source_index": 0, "question": "How many singers do we have?", "query": "SELECT count(*) FROM singer"}
+{"db_id": "course_teach", "hardness": "", "source_index": 381, "question": "How many teachers are there?", "query": "SELECT count(*) FROM teacher"}
+{"db_id": "cre_Doc_Template_Mgt", "hardness": "", "source_index": 297, "question": "How many documents do we have?", "query": "SELECT count(*) FROM Documents"}
+{"db_id": "dog_kennels", "hardness": "", "source_index": 918, "question": "Which states have both owners and professionals living there?", "query": "SELECT state FROM Owners INTERSECT SELECT state FROM Professionals"}
+{"db_id": "employee_hire_evaluation", "hardness": "", "source_index": 259, "question": "How many employees are there?", "query": "SELECT count(*) FROM employee"}
+{"db_id": "flight_2", "hardness": "", "source_index": 179, "question": "Which country does Airline \"JetBlue Airways\" belong to?", "query": "SELECT Country FROM AIRLINES WHERE Airline  =  \"JetBlue Airways\""}
+{"db_id": "museum_visit", "hardness": "", "source_index": 411, "question": "How many visitors below age 30 are there?", "query": "SELECT count(*) FROM visitor WHERE age  <  30"}
+{"db_id": "network_1", "hardness": "", "source_index": 862, "question": "How many high schoolers are there?", "query": "SELECT count(*) FROM Highschooler"}
+{"db_id": "orchestra", "hardness": "", "source_index": 822, "question": "How many conductors are there?", "query": "SELECT count(*) FROM conductor"}
+{"db_id": "pets_1", "hardness": "", "source_index": 45, "question": "Find the number of pets whose weight is heavier than 10.", "query": "SELECT count(*) FROM pets WHERE weight  >  10"}
+{"db_id": "poker_player", "hardness": "", "source_index": 647, "question": "How many poker players are there?", "query": "SELECT count(*) FROM poker_player"}
+{"db_id": "real_estate_properties", "hardness": "", "source_index": 1030, "question": "How many available features are there in total?", "query": "SELECT count(*) FROM Other_Available_Features"}
+{"db_id": "singer", "hardness": "", "source_index": 1000, "question": "How many singers are there?", "query": "SELECT count(*) FROM singer"}
+{"db_id": "student_transcripts_tracking", "hardness": "", "source_index": 507, "question": "what are all the addresses including line 1 and line 2?", "query": "SELECT line_1 ,  line_2 FROM addresses"}
+{"db_id": "tvshow", "hardness": "", "source_index": 585, "question": "List the title of all cartoons in alphabetical order.", "query": "SELECT Title FROM Cartoon ORDER BY title"}
+{"db_id": "voter_1", "hardness": "", "source_index": 687, "question": "How many states are there?", "query": "SELECT count(*) FROM area_code_state"}
+{"db_id": "world_1", "hardness": "", "source_index": 702, "question": "What are the names of all the countries that became independent after 1950?", "query": "SELECT Name FROM country WHERE IndepYear  >  1950"}
+{"db_id": "wta_1", "hardness": "", "source_index": 429, "question": "Find the total number of players.", "query": "SELECT count(*) FROM players"}

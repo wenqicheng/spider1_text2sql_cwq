@@ -1,0 +1,62 @@
+db_count=20
+shortlist:
+- battle_death	index=491	hardness=
+  Q: How many ships ended up being 'Captured'?
+  SQL: SELECT count(*) FROM ship WHERE disposition_of_ship  =  'Captured'
+- car_1	index=87	hardness=
+  Q: How many continents are there?
+  SQL: SELECT count(*) FROM CONTINENTS;
+- concert_singer	index=0	hardness=
+  Q: How many singers do we have?
+  SQL: SELECT count(*) FROM singer
+- course_teach	index=381	hardness=
+  Q: How many teachers are there?
+  SQL: SELECT count(*) FROM teacher
+- cre_Doc_Template_Mgt	index=297	hardness=
+  Q: How many documents do we have?
+  SQL: SELECT count(*) FROM Documents
+- dog_kennels	index=918	hardness=
+  Q: Which states have both owners and professionals living there?
+  SQL: SELECT state FROM Owners INTERSECT SELECT state FROM Professionals
+- employee_hire_evaluation	index=259	hardness=
+  Q: How many employees are there?
+  SQL: SELECT count(*) FROM employee
+- flight_2	index=179	hardness=
+  Q: Which country does Airline "JetBlue Airways" belong to?
+  SQL: SELECT Country FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+- museum_visit	index=411	hardness=
+  Q: How many visitors below age 30 are there?
+  SQL: SELECT count(*) FROM visitor WHERE age  <  30
+- network_1	index=862	hardness=
+  Q: How many high schoolers are there?
+  SQL: SELECT count(*) FROM Highschooler
+- orchestra	index=822	hardness=
+  Q: How many conductors are there?
+  SQL: SELECT count(*) FROM conductor
+- pets_1	index=45	hardness=
+  Q: Find the number of pets whose weight is heavier than 10.
+  SQL: SELECT count(*) FROM pets WHERE weight  >  10
+- poker_player	index=647	hardness=
+  Q: How many poker players are there?
+  SQL: SELECT count(*) FROM poker_player
+- real_estate_properties	index=1030	hardness=
+  Q: How many available features are there in total?
+  SQL: SELECT count(*) FROM Other_Available_Features
+- singer	index=1000	hardness=
+  Q: How many singers are there?
+  SQL: SELECT count(*) FROM singer
+- student_transcripts_tracking	index=507	hardness=
+  Q: what are all the addresses including line 1 and line 2?
+  SQL: SELECT line_1 ,  line_2 FROM addresses
+- tvshow	index=585	hardness=
+  Q: List the title of all cartoons in alphabetical order.
+  SQL: SELECT Title FROM Cartoon ORDER BY title
+- voter_1	index=687	hardness=
+  Q: How many states are there?
+  SQL: SELECT count(*) FROM area_code_state
+- world_1	index=702	hardness=
+  Q: What are the names of all the countries that became independent after 1950?
+  SQL: SELECT Name FROM country WHERE IndepYear  >  1950
+- wta_1	index=429	hardness=
+  Q: Find the total number of players.
+  SQL: SELECT count(*) FROM players
